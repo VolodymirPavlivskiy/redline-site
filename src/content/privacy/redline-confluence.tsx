@@ -8,7 +8,7 @@
 export default function RedlineConfluencePrivacy() {
   return (
     <>
-      <p className="updated">Last updated: 22 November 2026</p>
+      <p className="updated">Last updated: 10 December 2026</p>
 
       <p>This policy describes what the Redline app for Confluence Cloud stores, where it stores it and who can see it. It covers only what the app itself does. Confluence and the Atlassian platform are covered by <a href="https://www.atlassian.com/legal/privacy-policy">Atlassian&apos;s privacy policy</a>.</p>
 
@@ -39,6 +39,12 @@ export default function RedlineConfluencePrivacy() {
       </table>
       <p>Page fragments, surrounding text and reviewer comments are stored as written. They can therefore contain people&apos;s names, other personal details that someone typed on the page, or @mentions, which include the mentioned person&apos;s account ID.</p>
 
+      <h4>Decision log (Forge storage, since version 3.5.0)</h4>
+      <p>One record of the custom entity <code>decision</code> per Accept, Reject or Revert, stored under the key <code>&lt;pageId&gt;:&lt;suggestionId&gt;:&lt;decision&gt;</code>: the decision and when it was made, where it was made (page panel, <em>Redline reviews</em>, space page or inline comment), the page ID, page title, space key (for a personal space, the space key contains the owner&apos;s account ID), suggestion ID, when the suggestion was created, the page version after Accept or Revert, and the account IDs of the person who decided and the person who suggested. Suggestion text, comments and page fragments are not copied into the log.</p>
+
+      <h4>Review prompt state (Forge storage, since version 3.5.0)</h4>
+      <p>Per account ID, under the key <code>review-prompt:&lt;accountId&gt;</code>: the number of accepted suggestions (up to 3), the person&apos;s answer (“reviewed”, “not now” with a date until which the prompt stays hidden, or “don&apos;t ask again”) and when it was last updated.</p>
+
       <h4>Other Forge storage keys</h4>
       <ul>
         <li><code>migration:suggestion-entity-v1</code>: a flag with a timestamp and a count, recording that suggestions from older app versions were moved to the format above.</li>
@@ -65,6 +71,7 @@ export default function RedlineConfluencePrivacy() {
       <h3>Who can see the data</h3>
       <ul>
         <li><strong>Users of your site.</strong> Anyone who can view a page can see the suggestions on it in the Redline panel, with their text, status and author. Only people who can edit the page can accept, reject or revert them. The <em>Redline reviews</em> page lists suggestions only on pages the viewer can edit.</li>
+        <li><strong>Decision log and space page.</strong> The decision log and the space page show records only for pages the viewing user can edit. CSV export is built in the user&apos;s browser and identifies people by account ID only.</li>
         <li><strong>The app&apos;s back end.</strong> Forge storage can only be read by Redline&apos;s own functions running on Atlassian&apos;s infrastructure, within your installation.</li>
         <li><strong>The developer.</strong> Redline has no feature that sends stored data to the developer, and Forge does not give app developers direct access to the storage of a customer&apos;s installation. The developer can see app logs, described below.</li>
       </ul>
@@ -72,10 +79,12 @@ export default function RedlineConfluencePrivacy() {
       <h3>How long data is kept</h3>
       <p>Suggestions are kept, including closed ones, for as long as the app is installed, so the history and the Revert action remain available. Redline does not delete suggestions automatically. The only exception is that if saving a new suggestion fails part-way, the incomplete record and its comment are removed.</p>
       <p>When the app is uninstalled, its Forge storage for your site is deleted by Atlassian according to <a href="https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/">Atlassian Forge data retention rules</a>. The Confluence comments and page versions described above stay in Confluence. Drafts in a user&apos;s browser stay there until that user clears site data.</p>
+      <p>Decision log records and review prompt state are kept while the app is installed and are deleted with the rest of Forge storage on uninstall.</p>
 
       <h3>Closed Atlassian accounts</h3>
       <p>Redline takes part in Atlassian&apos;s <a href="https://developer.atlassian.com/platform/forge/user-privacy-guidelines/">personal data reporting</a>. Once a week it sends Atlassian the account IDs it stores (authors of suggestions, the people who accepted, rejected or reverted them, owners of personal spaces whose pages have suggestions, and people @mentioned in stored block copies), each with the time Redline last stored data about that person. Only account IDs and timestamps are sent; no suggestion text, page content or names.</p>
       <p>When Atlassian reports that an account has been closed, Redline replaces that account ID in every stored suggestion with the placeholder <code>deleted-user</code>, and the Redline panel and the <em>Redline reviews</em> page show the person as “Former user”. An @mention of that person in a stored block copy is replaced with the text “Former user”, without the account ID. A personal space key is not changed, because it is the key Confluence uses for the space. The suggestions themselves stay, so the page history remains understandable. When Atlassian reports that an account&apos;s details have changed, Redline does nothing, because it keeps no profile data of its own to update.</p>
+      <p>Since version 3.5.0, the weekly report also includes the account IDs in the decision log and in review prompt state. When an account is closed, Redline replaces its account ID in decision log records (who decided and who suggested) with <code>deleted-user</code> and keeps the records; a personal space key in them is not changed. The review prompt state of that account is deleted.</p>
       <p>This applies to Redline&apos;s own storage. Inline comments and page versions are Confluence content and are handled by Confluence.</p>
       <h3>Logs</h3>
       <p>Redline writes diagnostic logs to Forge&apos;s logging service (<code>forge logs</code>). Atlassian keeps these logs for a limited period and makes them available to the developer through the Atlassian developer console, subject to your site&apos;s log access settings. Log entries can contain:</p>
