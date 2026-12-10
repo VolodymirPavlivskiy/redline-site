@@ -15,7 +15,7 @@ export default function RedlineConfluencePrivacy() {
       <h3>Summary</h3>
       <ul>
         <li>Redline runs entirely on Atlassian Forge. It has no servers of its own and sends no data outside your Atlassian site.</li>
-        <li>It stores suggestions in Forge storage that belongs to your site&apos;s installation of the app.</li>
+        <li>It stores suggestions, a decision log and review prompt state in Forge storage.</li>
         <li>People are identified by their Atlassian account ID. Redline does not collect names, email addresses or avatars, but the page text and reviewer comments it stores can contain names or @mentions.</li>
         <li>App logs contain IDs and error codes. They do not contain suggestion text, comments or page content.</li>
       </ul>
