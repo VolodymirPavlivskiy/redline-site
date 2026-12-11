@@ -17,7 +17,7 @@ export const gamesLegal = {
   brand: "Redline",
   operator: "Volodymyr Pavlivskyi",
   operatorStatus: "individual entrepreneur (Ukraine)",
-  address: "Khmelnytske shose 122A, apt. 154, Vinnytsia 21000, Ukraine",
+  address: "Keletska St. 98, Vinnytsia 21021, Ukraine",
   email: "support@redline-inc.com",
   lastUpdated: "December 11, 2026",
 } as const;
