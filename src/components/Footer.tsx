@@ -36,6 +36,11 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/how-to-suggest-edits-in-confluence-cloud" className="hover:text-white hover:underline">
+                Suggesting edits in Confluence
+              </Link>
+            </li>
+            <li>
               <Link href="/privacy" className="hover:text-white hover:underline">
                 Privacy policy
               </Link>
