@@ -46,7 +46,7 @@ export default function RedlineConfluencePrivacy() {
       <p>Per account ID, under the key <code>review-prompt:&lt;accountId&gt;</code>: the number of accepted suggestions (up to 3), the person&apos;s answer (“reviewed”, “not now” with a date until which the prompt stays hidden, or “don&apos;t ask again”) and when it was last updated.</p>
 
       <h4>Reminders (Forge storage, since version 3.6.0)</h4>
-      <p>Per space where a space admin has opened the reminder settings, under the key <code>reminder-settings:&lt;spaceId&gt;</code> (the numeric space ID): whether reminders are on, the number of days (3, 7 or 14) and when the settings were last saved. Redline does not store who saved them.</p>
+      <p>Per space where a space admin has saved the reminder settings, under the key <code>reminder-settings:&lt;spaceId&gt;</code> (the numeric space ID): whether reminders are on, the number of days (3, 7 or 14) and when the settings were last saved. Redline does not store who saved them.</p>
       <p>Per suggestion that has received a reminder, under the key <code>reminder:&lt;suggestionId&gt;</code>: how many reminders were sent (at most 2) and when the last one was sent. These records contain no account IDs, names or suggestion text.</p>
 
       <h4>Other Forge storage keys</h4>
