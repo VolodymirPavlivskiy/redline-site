@@ -8,7 +8,7 @@
 export default function RedlineConfluencePrivacy() {
   return (
     <>
-      <p className="updated">Last updated: 16 December 2026</p>
+      <p className="updated">Last updated: 17 December 2026</p>
 
       <p>This policy describes what the Redline app for Confluence Cloud stores, where it stores it and who can see it. It covers only what the app itself does. Confluence and the Atlassian platform are covered by <a href="https://www.atlassian.com/legal/privacy-policy">Atlassian&apos;s privacy policy</a>.</p>
 
