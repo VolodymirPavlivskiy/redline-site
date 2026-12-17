@@ -21,7 +21,7 @@ export default function RedlineConfluencePrivacy() {
       </ul>
 
       <h3>Where data is stored</h3>
-      <p>All app data is stored in <a href="https://developer.atlassian.com/platform/forge/storage/">Forge storage</a>, which Atlassian hosts for each installation of the app. Redline&apos;s manifest declares no external fetch permissions (egress) and no remote back ends. The app&apos;s code only calls the Confluence REST API of the site where it is installed. Actions that people take in Redline run on behalf of the signed-in user. Background tasks that have no signed-in user run as the Redline app: checking the comments of open suggestions every five minutes, the weekly personal data report and, since version 3.6.0, the daily reminders.</p>
+      <p>All app data is stored in <a href="https://developer.atlassian.com/platform/forge/storage/">Forge storage</a>, which Atlassian hosts for each installation of the app. Redline&apos;s manifest declares no external fetch permissions (egress) and no remote back ends. The app&apos;s code only calls the Confluence REST API of the site where it is installed. Actions that people take in Redline run on behalf of the signed-in user. Background tasks that have no signed-in user run as the Redline app: reading the inline comments of open suggestions every five minutes, sending the weekly personal data report and, since version 3.6.0, posting the daily reminders. If the five-minute check finds that someone has resolved a suggestion&apos;s comment, Redline applies the suggested change to the page on behalf of the person who resolved it, with that person&apos;s permissions. If the change cannot be applied, the app reopens the comment. Redline never changes a page as the app.</p>
 
       <h3>What Redline stores</h3>
 
@@ -62,7 +62,7 @@ export default function RedlineConfluencePrivacy() {
       </ul>
 
       <h4>In Confluence itself</h4>
-      <p>Redline also writes ordinary Confluence content. Except for reminders, it does so on behalf of the user who performs each action:</p>
+      <p>Redline also writes ordinary Confluence content. Except for reminders and for comments reopened by the five-minute check, it does so on behalf of the user who performs each action:</p>
       <ul>
         <li>an inline comment for each suggestion, starting with “Redline suggestion:”, created by the suggestion&apos;s author (suggesting an edit requires permission to comment on the page), then resolved or reopened as the suggestion changes status;</li>
         <li>page edits when a suggestion is accepted or reverted, saved as new page versions with the version message “Redline: accepted suggestion” or “Redline: reverted suggestion”;</li>
@@ -77,6 +77,7 @@ export default function RedlineConfluencePrivacy() {
       <ul>
         <li><strong>Users of your site.</strong> Anyone who can view a page can see the suggestions on it in the Redline panel, with their text, status and author. Only people who can edit the page can accept, reject or revert them. The <em>Redline reviews</em> page lists suggestions only on pages the viewer can edit.</li>
         <li><strong>Decision log and space page.</strong> The decision log and the space page show records only for pages the viewing user can edit. CSV export is built in the user&apos;s browser and identifies people by account ID only.</li>
+        <li><strong>Reminder settings (since version 3.6.0).</strong> Only admins of a space can see and change the reminder settings of that space.</li>
         <li><strong>The app&apos;s back end.</strong> Forge storage can only be read by Redline&apos;s own functions running on Atlassian&apos;s infrastructure, within your installation.</li>
         <li><strong>The developer.</strong> Redline has no feature that sends stored data to the developer, and Forge does not give app developers direct access to the storage of a customer&apos;s installation. The developer can see app logs, described below.</li>
       </ul>
