@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Prose } from "@/components/Prose";
 import { apps } from "@/content/apps";
+import { games, gamesLegal } from "@/content/games";
 import { pageMetadata, site } from "@/lib/site";
 
 export const metadata = pageMetadata({
@@ -67,6 +68,73 @@ export default function SupportPage() {
       <p className="note">
         Please don&apos;t send confidential page content. If the problem depends on specific text, a short made-up
         example that shows the same behaviour is enough.
+      </p>
+
+      <h2 id="games">Mobile games</h2>
+      <p>Support for Redline mobile games:</p>
+      <ul>
+        {games.map((game) => (
+          <li key={game.name}>
+            {game.name} ({game.platforms})
+          </li>
+        ))}
+      </ul>
+      <p>
+        Email: <a href={`mailto:${gamesLegal.email}`}>{gamesLegal.email}</a>. Please tell us the game, whether you play on
+        iOS or Android, and your device model.
+      </p>
+      <p>
+        See also the <Link href="/games/privacy">Privacy Policy</Link> and{" "}
+        <Link href="/games/terms">Terms of Service</Link> for mobile games.
+      </p>
+
+      <h3>How do I restore my “Remove ads” purchase?</h3>
+      <ul>
+        <li>
+          <strong>On iOS:</strong> in the game, open <strong>Settings → Restore purchases</strong>. Make sure you&apos;re
+          signed in with the same Apple Account you used to buy it.
+        </li>
+        <li>
+          <strong>On Android:</strong> the purchase is restored automatically through Google Play when the device uses
+          the same Google account you used to buy it.
+        </li>
+      </ul>
+
+      <h3>How do I turn off personalized ads?</h3>
+      <ul>
+        <li>
+          <strong>In the EEA, the United Kingdom and Switzerland:</strong> in the game, open{" "}
+          <strong>Settings → Privacy choices</strong> to change your consent.
+        </li>
+        <li>
+          <strong>On iOS, anywhere:</strong> in your device settings, open{" "}
+          <strong>Settings → Privacy &amp; Security → Tracking</strong> and turn off tracking for the game.
+        </li>
+        <li>
+          <strong>On Android:</strong> in your device settings, open <strong>Settings → Google → Ads</strong> and
+          delete your advertising ID.
+        </li>
+      </ul>
+      <p>
+        You&apos;ll still see ads, but they won&apos;t be personalized. Details are in{" "}
+        <Link href="/games/privacy#ad-choices">Personalized ads and your choices</Link>.
+      </p>
+
+      <h3>How do I turn off notifications?</h3>
+      <p>
+        To stop reminders, open <strong>Settings → Reminders</strong> in the game and turn them off.
+      </p>
+      <p>
+        To turn off all notifications from the game, use your device settings. On iOS, open{" "}
+        <strong>Settings → Notifications</strong> and choose the game. On Android, open <strong>Settings → Apps</strong>,
+        choose the game and then <strong>Notifications</strong>. Menu names can differ between devices and system
+        versions.
+      </p>
+
+      <h3>Where is my progress saved?</h3>
+      <p>
+        On your device. The games have no accounts, so we can&apos;t restore your progress. If you delete the game or
+        move to a new device, your progress is kept only if it&apos;s included in your device&apos;s own backup.
       </p>
 
       <h2>Privacy questions</h2>
