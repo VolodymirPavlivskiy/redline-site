@@ -111,8 +111,8 @@ export default function SupportPage() {
           <strong>Settings → Privacy &amp; Security → Tracking</strong> and turn off tracking for the game.
         </li>
         <li>
-          <strong>On Android:</strong> in your device settings, open <strong>Settings → Google → Ads</strong> and
-          delete your advertising ID.
+          <strong>On Android:</strong> in your device settings, open <strong>Settings → Google → Ads</strong> (on some
+          devices, <strong>Settings → Privacy → Ads</strong>) and delete your advertising ID.
         </li>
       </ul>
       <p>
