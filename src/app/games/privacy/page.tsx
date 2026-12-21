@@ -14,7 +14,7 @@ export default function GamesPrivacyPage() {
   return (
     <Prose>
       <h1>Privacy Policy for Redline Mobile Games</h1>
-      <p className="updated">Last updated: {gamesLegal.lastUpdated}</p>
+      <p className="updated">Last updated: {gamesLegal.privacyLastUpdated}</p>
 
       <p>
         This policy explains what data our mobile games collect, why, who receives it and what choices you have. It
@@ -31,10 +31,15 @@ export default function GamesPrivacyPage() {
       <h2 id="summary">Summary</h2>
       <ul>
         <li>You don&apos;t need an account to play. Your progress and settings are saved on your device.</li>
-        <li>The games show ads through AppLovin MAX and its advertising partners, who may collect device and ad data.</li>
+        <li>The games show ads through Google AdMob. Google may collect device and ad data.</li>
         <li>
-          We use Google Firebase to understand how the games are used and to find crashes.
+          We use Google Firebase to understand how the games are used, to find crashes and to send push notifications.
         </li>
+        <li>
+          Leaderboards and achievements run on Apple Game Center or Google Play Games. We send them only your scores and
+          achievement progress.
+        </li>
+        <li>The games don&apos;t collect your name, email address, contacts or precise location.</li>
         <li>Purchases are handled by the App Store or Google Play. We never receive your payment details.</li>
         <li>Where the law requires it, you see personalized ads only if you agree, and you can change your mind.</li>
       </ul>
@@ -48,6 +53,11 @@ export default function GamesPrivacyPage() {
       <p>Email: {email}</p>
 
       <h2 id="data-we-collect">What data is collected</h2>
+      <p>
+        Through the games, we and our providers collect approximate location (from your IP address), device identifiers,
+        advertising data, how you interact with the game, purchase history and diagnostic data. The sections below explain
+        each of them. The games don&apos;t collect your name, email address, contacts or precise location.
+      </p>
 
       <h3>Game progress and settings</h3>
       <p>
@@ -58,8 +68,7 @@ export default function GamesPrivacyPage() {
 
       <h3>Advertising</h3>
       <p>
-        We show ads using AppLovin MAX, a service that lets several advertising networks compete to show an ad (this is
-        called mediation). AppLovin and its advertising partners may collect:
+        We show ads using Google AdMob (the Google Mobile Ads SDK). Google may collect:
       </p>
       <ul>
         <li>your device&apos;s advertising ID (IDFA on iOS, Google Advertising ID on Android) and similar device or app identifiers;</li>
@@ -95,6 +104,31 @@ export default function GamesPrivacyPage() {
         .
       </p>
 
+      <h3>Notifications</h3>
+      <ul>
+        <li>
+          <strong>Reminders</strong> are scheduled by the game on your device. No data is sent to us or anyone else to
+          show them.
+        </li>
+        <li>
+          <strong>Push notifications</strong> are sent through Firebase Cloud Messaging. To deliver them, Google issues a
+          token that identifies the game on your device, and we use it only to send notifications.
+        </li>
+      </ul>
+      <p>
+        You can turn notifications off at any time in your device&apos;s settings. On iOS and on recent Android versions,
+        the game shows notifications only if you allow them.
+      </p>
+
+      <h3>Leaderboards and achievements</h3>
+      <p>
+        Leaderboards and achievements use Apple Game Center on iOS and Google Play Games on Android. If you&apos;re signed
+        in to one of these services, the game sends it your scores and achievement progress. That is the only data we
+        pass to them. Apple or Google manages your profile and nickname there, and decides who can see your results
+        under your settings in that service and its own privacy policy. We don&apos;t receive your Apple Account or Google
+        Account details.
+      </p>
+
       <h3>Purchases</h3>
       <p>
         In-app purchases, such as “Remove ads”, are processed by the Apple App Store or Google Play. We don&apos;t receive
@@ -107,8 +141,9 @@ export default function GamesPrivacyPage() {
 
       <h2 id="ad-choices">Personalized ads and your choices</h2>
       <p>
-        Where the law requires consent, including in the European Economic Area (EEA) and the United Kingdom, the game
-        shows a consent banner, and ads are personalized only if you agree. On iOS, the game can use your advertising ID
+        Where the law requires consent, including in the European Economic Area (EEA), the United Kingdom and
+        Switzerland, the game shows a consent message from Google&apos;s User Messaging Platform, and ads are personalized
+        only if you agree. On iOS, the game can use your advertising ID
         (IDFA) only if you allow it in Apple&apos;s App Tracking Transparency prompt. If you refuse, you can still play and
         will still see ads, but they will not be personalized.
       </p>
@@ -162,6 +197,14 @@ export default function GamesPrivacyPage() {
             <td>Our legitimate interest in keeping the games stable and secure</td>
           </tr>
           <tr>
+            <td>Push notifications</td>
+            <td>Your consent, which you give or withdraw through your device&apos;s notification settings</td>
+          </tr>
+          <tr>
+            <td>Leaderboards and achievements</td>
+            <td>Performance of our contract with you, when you choose to use Game Center or Google Play Games</td>
+          </tr>
+          <tr>
             <td>Providing the game and unlocking purchases</td>
             <td>Performance of our contract with you (the <Link href="/games/terms">Terms of Service</Link>)</td>
           </tr>
@@ -176,19 +219,13 @@ export default function GamesPrivacyPage() {
       <p>These companies receive data through the games. Their own privacy policies explain how they handle it:</p>
       <ul>
         <li>
-          <strong>AppLovin</strong> (ads and mediation): <a href="https://legal.applovin.com/privacy/">privacy policy</a>
-        </li>
-        <li>
-          <strong>AppLovin&apos;s advertising partners</strong> (ads):{" "}
-          <a href="https://legal.applovin.com/applovin-partners-privacy/">list of partners</a>
-        </li>
-        <li>
-          <strong>Google</strong> (Firebase Analytics and Crashlytics, Google Play):{" "}
-          <a href="https://policies.google.com/privacy">privacy policy</a> and{" "}
+          <strong>Google</strong> (AdMob ads; Google Analytics for Firebase, Crashlytics and Cloud Messaging; Google Play
+          and Google Play Games): <a href="https://policies.google.com/privacy">privacy policy</a> and{" "}
           <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>
         </li>
         <li>
-          <strong>Apple</strong> (App Store): <a href="https://www.apple.com/legal/privacy/">privacy policy</a>
+          <strong>Apple</strong> (App Store and Game Center):{" "}
+          <a href="https://www.apple.com/legal/privacy/">privacy policy</a>
         </li>
       </ul>
       <p>
@@ -199,7 +236,7 @@ export default function GamesPrivacyPage() {
       <h2 id="international-transfers">International data transfers</h2>
       <p>
         We are based in Ukraine, and our providers process data in the United States and other countries. Privacy laws
-        there may differ from those where you live. Google and AppLovin state that they take part in the EU-U.S. Data
+        there may differ from those where you live. Google states that it takes part in the EU-U.S. Data
         Privacy Framework, including its UK Extension, and the Swiss-U.S. Data Privacy Framework. Where another safeguard
         is needed, transfers should rely on one recognized by law, such as the European Commission&apos;s standard
         contractual clauses. Email us if you would like to know more.
@@ -219,8 +256,15 @@ export default function GamesPrivacyPage() {
           <strong>Crash reports:</strong> 90 days, after which Google begins removing them from its systems.
         </li>
         <li>
-          <strong>Advertising data:</strong> for the periods set by AppLovin and its partners in their privacy policies.
-          AppLovin states that it typically keeps data for up to two years.
+          <strong>Advertising data:</strong> for the periods Google sets out in{" "}
+          <a href="https://policies.google.com/technologies/retention">How Google retains data</a>.
+        </li>
+        <li>
+          <strong>Push notification token:</strong> until it stops being valid, for example after you delete the game.
+        </li>
+        <li>
+          <strong>Leaderboards and achievements:</strong> kept by Apple or Google under their own policies and your
+          settings in Game Center or Google Play Games.
         </li>
         <li>
           <strong>Purchase records and emails:</strong> as long as needed to provide the purchase, answer you and meet
@@ -282,8 +326,8 @@ export default function GamesPrivacyPage() {
       <p>
         Because the games have no accounts, we usually can&apos;t tell which data belongs to you from your name or email
         address. We may ask for more details, such as your advertising ID, and use them only to handle your request. If we
-        still can&apos;t identify your data, we will tell you. For data held by AppLovin, its partners, Google or Apple, you
-        can also contact them directly.
+        still can&apos;t identify your data, we will tell you. For data held by Google or Apple, including Game Center and
+        Google Play Games data, you can also contact them directly.
       </p>
       <p>
         We reply within 30 days. If a request is complex and the law allows more time, we will tell you within those 30
