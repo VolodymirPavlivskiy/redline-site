@@ -150,16 +150,16 @@ export default function GamesPrivacyPage() {
       <p>You can change your choice at any time:</p>
       <ul>
         <li>
-          <strong>In the game:</strong> open <strong>Settings → Privacy</strong> to see the consent choices again and
-          withdraw your consent.
+          <strong>In the game (EEA, United Kingdom and Switzerland):</strong> open{" "}
+          <strong>Settings → Privacy choices</strong> to see the consent choices again and withdraw your consent.
         </li>
         <li>
           <strong>On iOS:</strong> open <strong>Settings → Privacy &amp; Security → Tracking</strong> and turn off
           tracking for the game. The game then can&apos;t access your IDFA.
         </li>
         <li>
-          <strong>On Android:</strong> open <strong>Settings → Privacy → Ads</strong> (on some devices,{" "}
-          <strong>Settings → Google → Ads</strong>) to reset or delete your advertising ID.
+          <strong>On Android:</strong> open <strong>Settings → Google → Ads</strong> (on some devices,{" "}
+          <strong>Settings → Privacy → Ads</strong>) to reset or delete your advertising ID.
         </li>
       </ul>
       <p>
