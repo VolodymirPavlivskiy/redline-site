@@ -23,7 +23,7 @@ export const gamesLegal = {
   /** Date shown on /games/terms. */
   lastUpdated: "December 11, 2026",
   /** Date shown on /games/privacy. */
-  privacyLastUpdated: "December 21, 2026",
+  privacyLastUpdated: "December 22, 2026",
 } as const;
 
 /** The site's page metadata, with the games brand instead of the site name. */
