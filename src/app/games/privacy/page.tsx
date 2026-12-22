@@ -84,7 +84,7 @@ export default function GamesPrivacyPage() {
       </p>
 
       <h3>Analytics and crash reports</h3>
-      <p>We use two Google Firebase services:</p>
+      <p>We use these Google Firebase services:</p>
       <ul>
         <li>
           <strong>Google Analytics for Firebase</strong> collects usage data, such as sessions, levels played, in-game
@@ -94,6 +94,11 @@ export default function GamesPrivacyPage() {
         <li>
           <strong>Firebase Crashlytics</strong> collects crash reports: what the game was doing when it failed, the
           device model and system version, and installation identifiers.
+        </li>
+        <li>
+          <strong>Firebase Remote Config</strong> lets the game download its settings, such as how often ads are shown,
+          so that we can change them without an app update. To do this, Firebase uses an installation identifier
+          (Firebase installation ID).
         </li>
       </ul>
       <p>
@@ -197,6 +202,10 @@ export default function GamesPrivacyPage() {
             <td>Our legitimate interest in keeping the games stable and secure</td>
           </tr>
           <tr>
+            <td>Game settings (Firebase Remote Config)</td>
+            <td>Our legitimate interest in adjusting the games&apos; settings without an app update</td>
+          </tr>
+          <tr>
             <td>Push notifications</td>
             <td>Your consent, which you give or withdraw through your device&apos;s notification settings</td>
           </tr>
@@ -219,7 +228,7 @@ export default function GamesPrivacyPage() {
       <p>These companies receive data through the games. Their own privacy policies explain how they handle it:</p>
       <ul>
         <li>
-          <strong>Google</strong> (AdMob ads; Google Analytics for Firebase, Crashlytics and Cloud Messaging; Google Play
+          <strong>Google</strong> (AdMob ads; Google Analytics for Firebase, Crashlytics, Remote Config and Cloud Messaging; Google Play
           and Google Play Games): <a href="https://policies.google.com/privacy">privacy policy</a> and{" "}
           <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>
         </li>
