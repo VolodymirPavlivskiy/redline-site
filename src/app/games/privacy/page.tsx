@@ -33,7 +33,7 @@ export default function GamesPrivacyPage() {
         <li>You don&apos;t need an account to play. Your progress and settings are saved on your device.</li>
         <li>The games show ads through Google AdMob. Google may collect device and ad data.</li>
         <li>
-          We use Google Firebase to understand how the games are used, to find crashes and to send push notifications.
+          We use Google Firebase for analytics, crash reports, push notifications and game settings (Remote Config).
         </li>
         <li>
           Leaderboards and achievements run on Apple Game Center or Google Play Games. We send them only your scores and
@@ -83,7 +83,7 @@ export default function GamesPrivacyPage() {
         ads remain available.
       </p>
 
-      <h3>Analytics and crash reports</h3>
+      <h3>Analytics, crash reports and game settings</h3>
       <p>We use these Google Firebase services:</p>
       <ul>
         <li>
@@ -263,6 +263,11 @@ export default function GamesPrivacyPage() {
         </li>
         <li>
           <strong>Crash reports:</strong> 90 days, after which Google begins removing them from its systems.
+        </li>
+        <li>
+          <strong>Firebase installation ID:</strong> kept while the game is installed on your device. After you delete
+          the game, Google deletes the related data under its own rules, described in{" "}
+          <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>.
         </li>
         <li>
           <strong>Advertising data:</strong> for the periods Google sets out in{" "}
